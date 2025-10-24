@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Meus Links da Sorte</title>
+  <style>
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      margin: 0;
+      padding: 2rem;
+      color: #fff;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      background-size: cover;
+      background-position: center;
+      background-repeat: no-repeat;
+    }
+
+    h1 {
+      font-size: 3rem;
+      text-shadow: 2px 2px 5px rgba(0,0,0,0.7);
+      margin-bottom: 2rem;
+    }
+
+    #links {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+      width: 100%;
+      max-width: 900px;
+    }
+
+    .link-item {
+      background: rgba(0,0,0,0.6);
+      padding: 15px;
+      border-radius: 12px;
+      border: 2px solid #ff00de;
+      display: flex;
+      flex-direction: column;
+      animation: fadeInUp 0.5s ease both;
+      position: relative;
+    }
+
+    .link-number {
+      position: absolute;
+      top: -10px;
+      left: -10px;
+      font-size: 1.5rem;
+      font-weight: bold;
+      background: #ff00de;
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      animation: pulse 1.5s infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.2); }
+    }
+
+    @keyframes fadeInUp {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .link-thumb {
+      width: 100%;
+      height: 200px;
+      object-fit: cover;
+      border-radius: 8px;
+      margin-bottom: 12px;
+      background-color: #000;
+    }
+
+    .link-info {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+
+    .link-name {
+      font-size: 1.2rem;
+      font-weight: bold;
+      display: flex;
+      align-items: center;
+    }
+
+    .link-site {
+      font-size: 1rem;
+      margin-top: 5px;
+      color: #ffd700;
+      text-align: center;
+    }
+
+    .link-btn {
+      padding: 10px 20px;
+      border-radius: 20px;
+      background: linear-gradient(45deg, #ff00de, #00bfff);
+      color: white;
+      text-decoration: none;
+      font-weight: bold;
+      transition: background 0.3s;
+    }
+
+    .link-btn:hover {
+      background: linear-gradient(45deg, #00bfff, #ff00de);
+    }
+
+    .ad-highlight {
+      border: 3px dashed yellow;
+    }
+
+    footer {
+      margin-top: 40px;
+      font-size: 1rem;
+      color: #fff;
+      text-shadow: 1px 1px 4px rgba(0,0,0,0.7);
+    }
+
+    .emoji {
+      display: inline-block;
+      margin-left: 8px;
+      animation: wiggle 1.5s infinite;
+    }
+
+    @keyframes wiggle {
+      0%, 100% { transform: rotate(0); }
+      25% { transform: rotate(-10deg); }
+      75% { transform: rotate(10deg); }
+    }
+  </style>
+</head>
+<body>
+  <h1>Meus Links da Sorte</h1>
+  <div id="links"></div>
+  <footer>D-Jota – Criador do Site</footer>
+
+  <script>
+    const linksContainer = document.getElementById('links');
+    const emojis = ['🤑','🎰','💸','🪙','💵','🎲','🍀','💎','🥇','🔥'];
+
+    // Array de links com isAd true para anúncios
+    const linksList = [
+      { name: '668Bet', url: 'https://www.668bet.app/?id=352437195', isAd: true },
+      { name: 'Barion 211', url: 'https://211.43.149.82:5001/?id=460533929', isAd: true },
+      { name: 'Anjos777', url: 'https://anjos777.com', isAd: true },
+      { name: 'Google Anuncio', url: 'https://google.119ok.com/?id=260344828', isAd: true },
+      { name: '211 Bet', url: 'https://211.43.149.99:5001/?id=963913079', isAd: true },
+      { name: '578Bet', url: 'https://www.578bet03.com/?id=900976595', isAd: true },
+      { name: '391Bet', url: 'https://www.391bet.bet', isAd: true },
+      { name: '735Bet', url: 'https://www.735bet6.com', isAd: true },
+      { name: '0007Bet', url: 'https://0007bet.com', isAd: true },
+      { name: '676Bet', url: 'https://676bet.me/?id=601070001', isAd: true },
+      { name: 'Win584', url: 'https://win584.me/?dl=fg5be3', isAd: true },
+      { name: '377Bra', url: 'https://www.377bra.org/?dl=65fntw', isAd: true },
+      { name: '377Bet44', url: 'https://377bet44.com', isAd: true },
+      { name: '211 Bet71', url: 'https://211.43.149.71:5001/?id=800667337', isAd: true },
+      { name: '140.150.32.26', url: 'https://140.150.32.26:5001/?id=827024707', isAd: true },
+      { name: '9Fun1955', url: 'https://9fun1955.com/?id=392019043', isAd: true },
+      { name: '211 Bet61', url: 'https://211.43.149.61/?id=95406872', isAd: true },
+      { name: '211 Bet68', url: 'https://211.43.149.68/?id=84230309', isAd: true },
+      { name: '140.150.30.55', url: 'https://140.150.30.55:5001/?id=93999371', isAd: true },
+      { name: 'KSlots44', url: 'https://kslots44.biz/?id=40274046', isAd: true },
+      { name: 'HWBet', url: 'https://hwbet.com/?id=63382031', isAd: true },
+      { name: 'Bethh666', url: 'https://bethh666.com/?id=871535637', isAd: true },
+      { name: 'SeuWin103', url: 'https://seuwin103.com/?id=89597601', isAd: true },
+      { name: 'KKGG', url: 'https://KKGG.bet', isAd: true },
+      { name: '9RBet', url: 'https://www.9rbet.vip/?id=498245950', isAd: true },
+      { name: 'Bet0912', url: 'https://bet0912.com/?id=189882852', isAd: true },
+      { name: '211 Bet79', url: 'https://211.43.149.79:5001/?id=863576803', isAd: true },
+      { name: '7788Bet46', url: 'https://www.7788bet46.com/?id=43167705', isAd: true }
+    ];
+
+    const thumbnails = [];
+
+    async function loadLinks() {
+      for (let i = 0; i < linksList.length; i++) {
+        const linkData = linksList[i];
+        const linkItem = document.createElement('div');
+        linkItem.className = 'link-item';
+        if(linkData.isAd) linkItem.classList.add('ad-highlight');
+
+        // Número animado
+        const numberEl = document.createElement('div');
+        numberEl.className = 'link-number';
+        numberEl.textContent = i + 1;
+        linkItem.appendChild(numberEl);
+
+        // Imagem
+        const img = document.createElement('img');
+        img.className = 'link-thumb';
+        img.src = 'https://via.placeholder.com/800x200/000/fff?text=Carregando...';
+        linkItem.appendChild(img);
+
+        // Info
+        const info = document.createElement('div');
+        info.className = 'link-info';
+
+        const title = document.createElement('div');
+        title.className = 'link-name';
+        title.textContent = linkData.name + ' ';
+        const emoji = document.createElement('span');
+        emoji.className = 'emoji';
+        emoji.textContent = emojis[i % emojis.length];
+        title.appendChild(emoji);
+
+        const linkBtn = document.createElement('a');
+        linkBtn.className = 'link-btn';
+        linkBtn.href = linkData.url;
+        linkBtn.target = '_blank';
+        linkBtn.textContent = 'Clica Aqui';
+
+        info.appendChild(title);
+        info.appendChild(linkBtn);
+        linkItem.appendChild(info);
+
+        // Nome do site embaixo
+        const siteName = document.createElement('div');
+        siteName.className = 'link-site';
+        siteName.textContent = linkData.url.replace(/^https?:\/\//, '');
+        linkItem.appendChild(siteName);
+
+        linksContainer.appendChild(linkItem);
+
+        // Tentar pegar thumbnail via microlink
+        try {
+          const res = await fetch('https://api.microlink.io/?url=' + encodeURIComponent(linkData.url));
+          const data = await res.json();
+          if (data.status === 'success' && data.data.image && data.data.image.url) {
+            img.src = data.data.image.url;
+            thumbnails.push(img.src);
+          } else {
+            img.src = 'https://via.placeholder.com/800x200/000/fff?text=Sem+Imagem';
+            thumbnails.push(img.src);
+          }
+        } catch {
+          img.src = 'https://via.placeholder.com/800x200/000/fff?text=Erro+ao+carregar';
+          thumbnails.push(img.src);
+        }
+      }
+
+      // Criar imagem de fundo com todas thumbnails
+      combineThumbnails(thumbnails);
+    }
+
+    async function combineThumbnails(urls) {
+      const canvas = document.createElement('canvas');
+      const ctx = canvas.getContext('2d');
+
+      const cols = Math.ceil(Math.sqrt(urls.length));
+      const rows = Math.ceil(urls.length / cols);
+      const thumbWidth = 200;
+      const thumbHeight = 100;
+
+      canvas.width = cols * thumbWidth;
+      canvas.height = rows * thumbHeight;
+
+      for (let i = 0; i < urls.length; i++) {
+        const img = new Image();
+        img.crossOrigin = 'anonymous';
+        img.src = urls[i];
+        await new Promise(resolve => {
+          img.onload = () => {
+            const x = (i % cols) * thumbWidth;
+            const y = Math.floor(i / cols) * thumbHeight;
+            ctx.drawImage(img, x, y, thumbWidth, thumbHeight);
+            resolve();
+          };
+          img.onerror = () => resolve();
+        });
+      }
+
+      document.body.style.backgroundImage = `url(${canvas.toDataURL()})`;
+    }
+
+    loadLinks();
+  </script>
+</body>
+</html>
